@@ -29,7 +29,7 @@ public class Curve extends Solid{
     private static Point3D[] getVertices(Cubic cubic){
         Point3D[] vertices = new Point3D[SEGMENTS+1];
         for(int i = 0; i <= SEGMENTS; i++){
-            vertices[i] = cubic.compute((double) i % SEGMENTS);
+            vertices[i] = cubic.compute((double) i / SEGMENTS);
         }
         return vertices;
     }

@@ -81,10 +81,10 @@ public class Controller {
         resetModels();
 
         Point3D[] body = {
-                new Point3D(0.0,-0.8,0.0),  //Počáteční bod
-                new Point3D(0.0,-0.4,4,0.7),    //Řídící bod
-                new Point3D(0.0,0.4,0.7),   //Řídící bod
-                new Point3D(0.0,0.8,0.0),   //Konečný bod
+                new Point3D(0.0,-0.8,0.0),      //Počáteční bod
+                new Point3D(0.0,-0.4,4,0.7), //Řídící bod
+                new Point3D(0.0,0.4,0.7),       //Řídící bod
+                new Point3D(0.0,0.8,0.0),       //Konečný bod
         };
         Cubic coon = new Cubic(Cubic.COONS, body);
         Point3D point = coon.compute(0.5); //body určí body a "coon" nám vytvoří křivku
@@ -107,9 +107,7 @@ public class Controller {
     }
 
     private void resetModels() {
-        // Krychle: otočení o 45° kolem Z a posun o 0.85 po záporné Y (výchozí poloha ze šablony).
         solids.get(0).setModel(new Mat4RotZ(Math.toRadians(45.0)).mul(new Mat4Transl(0.0, -0.85, 0.0)));
-        // Čtyřstěn: zmenšení na 0.35 a posun o 0.85 po kladné Y (vlevo od šipky, zrcadlově ke krychli).
         solids.get(1).setModel(new Mat4Scale(0.35).mul(new Mat4Transl(0.0, 0.85, 0.0)));
         arrow.setModel(new Mat4Identity());
     }
@@ -257,7 +255,6 @@ public class Controller {
         return option != null && option.isSelected();
     }
 
-    // Šipka se zobrazuje podle svého checkboxu, ostatní tělesa podle voleb v menu Tvary.
     private List<Solid> visibleSolids() {
         List<Solid> visible = new ArrayList<>();
         if (toolbar.getArrowCheckBox().isSelected()) {
@@ -276,8 +273,8 @@ public class Controller {
         Camera camera = cameraController.getCamera();
         Mat4 projection = cameraController.getProjection();
 
-        // Každé těleso se vykreslí přes svou modelovací matici; vybrané těleso je žluté.
-        for (Solid solid : visibleSolids()) {
+
+        for (Solid solid : visibleSolids()) {   //Každé těleso se vykreslí přes svou modelovací matici.
             Color color = (solid == selectedSolid) ? Color.YELLOW : Color.WHITE;
             meshRenderer.renderTransformed(solid, solid.getModel(), camera, projection, color.getRGB());
         }
@@ -289,10 +286,13 @@ public class Controller {
             meshRenderer.renderLine(new Point3D(0.0, 0.0, -1.1), new Point3D(0.0, 0.0, 1.1), camera, projection, Color.blue.getRGB());
         }
 
-        // TODO (cvičení 11): Vytvořte Fergusonovu, Bézierovu a Coonsovu kubiku pomocí třídy Cubic a čtyř řídicích bodů.
-        // TODO (cvičení 11): Vzorkujte křivky pomocí compute(t) a sousední body propojte úsečkami.
-        // TODO (cvičení 11): Vytvořte bikubickou plochu ze 16 řídicích bodů a vykreslete její síť pomocí compute(u, v).
-        //
+        CheckBox curvesOption = toolbar.getShapeOptions().get("Kubika");    //11 cvičení kubiky done
+        if (curvesOption != null && curvesOption.isSelected()) {
+            meshRenderer.renderTransformed(coons, coons.getModel(), camera, projection, Color.RED.getRGB());
+            meshRenderer.renderTransformed(ferguson, ferguson.getModel(), camera, projection, Color.MAGENTA.getRGB());
+            meshRenderer.renderTransformed(bezier, bezier.getModel(), camera, projection, Color.CYAN.getRGB());
+        }
+
         canvas.repaint();
     }
 
