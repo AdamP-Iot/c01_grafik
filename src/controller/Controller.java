@@ -212,19 +212,23 @@ public class Controller {
 
     private boolean handleSolidKeyPressed(int keyCode) {
         switch (keyCode) {
-            case KeyEvent.VK_LEFT -> translateSelected(-MOVE_STEP, 0, 0);
-            case KeyEvent.VK_RIGHT -> translateSelected(MOVE_STEP, 0, 0);
-            case KeyEvent.VK_UP -> translateSelected(0, MOVE_STEP, 0);
-            case KeyEvent.VK_DOWN -> translateSelected(0, -MOVE_STEP, 0);
-            case KeyEvent.VK_PAGE_UP -> translateSelected(0, 0, MOVE_STEP);
-            case KeyEvent.VK_PAGE_DOWN -> translateSelected(0, 0, -MOVE_STEP);
+            case KeyEvent.VK_LEFT -> translateSelected(-MOVE_STEP, 0, 0);            //posun osy X
+            case KeyEvent.VK_RIGHT -> translateSelected(MOVE_STEP, 0, 0);            //posun osy X
 
-            case KeyEvent.VK_I -> transformSelectedLocal(new Mat4RotX(ROTATION_STEP));
-            case KeyEvent.VK_K -> transformSelectedLocal(new Mat4RotX(-ROTATION_STEP));
-            case KeyEvent.VK_J -> transformSelectedLocal(new Mat4RotY(ROTATION_STEP));
-            case KeyEvent.VK_L -> transformSelectedLocal(new Mat4RotY(-ROTATION_STEP));
-            case KeyEvent.VK_U -> transformSelectedLocal(new Mat4RotZ(ROTATION_STEP));
-            case KeyEvent.VK_O -> transformSelectedLocal(new Mat4RotZ(-ROTATION_STEP));
+            case KeyEvent.VK_UP -> translateSelected(0, MOVE_STEP, 0);               //posun osy Y
+            case KeyEvent.VK_DOWN -> translateSelected(0, -MOVE_STEP, 0);            //posun osy Y
+
+            case KeyEvent.VK_PAGE_UP -> translateSelected(0, 0, MOVE_STEP);          //posun osy Z
+            case KeyEvent.VK_PAGE_DOWN -> translateSelected(0, 0, -MOVE_STEP);       //posun osy Z
+
+            case KeyEvent.VK_I -> transformSelectedLocal(new Mat4RotX(ROTATION_STEP));     //otáčení osy X
+            case KeyEvent.VK_K -> transformSelectedLocal(new Mat4RotX(-ROTATION_STEP));    //otáčení osy X
+
+            case KeyEvent.VK_J -> transformSelectedLocal(new Mat4RotY(ROTATION_STEP));     //otáčení osy Y
+            case KeyEvent.VK_L -> transformSelectedLocal(new Mat4RotY(-ROTATION_STEP));    //otáčení osy Y
+
+            case KeyEvent.VK_U -> transformSelectedLocal(new Mat4RotZ(ROTATION_STEP));     //otáčení osy Z
+            case KeyEvent.VK_O -> transformSelectedLocal(new Mat4RotZ(-ROTATION_STEP));    //otáčení osy Z
 
             case KeyEvent.VK_PLUS, KeyEvent.VK_ADD, KeyEvent.VK_EQUALS ->
                     transformSelectedLocal(new Mat4Scale(1.1));
