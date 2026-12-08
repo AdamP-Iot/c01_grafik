@@ -1,10 +1,6 @@
 package controller;
 
-import graphics.mesh.Arrow;
-import graphics.mesh.Ctyrsten;
-import graphics.mesh.Cube;
-import graphics.mesh.Curve;
-import graphics.mesh.Solid;
+import graphics.mesh.*;
 import graphics.rasterizer.GraphicsLineRasterizer;
 import graphics.rasterizer.WireframeMeshRenderer;
 import graphics.viewport.Viewport;
@@ -43,7 +39,7 @@ import static javax.swing.KeyStroke.getKeyStroke;
 public class Controller {
 
     // Pořadí názvů odpovídá pořadí těles v seznamu solids ("Kubika" zatím nemá těleso – cvičení 11).
-    private static final List<String> SHAPE_NAMES = List.of("Krychle", "Čtyřstěn", "Kubika");
+    private static final List<String> SHAPE_NAMES = List.of("Krychle", "Čtyřstěn", "Kužel", "Torus", "Kubika");
 
     private static final double ROTATION_STEP = Math.toRadians(5);
     private static final double MOVE_STEP = 0.2;
@@ -76,8 +72,12 @@ public class Controller {
 
         this.arrow = new Arrow();
         this.solids = new ArrayList<>();
+
         this.solids.add(new Cube());
         this.solids.add(new Ctyrsten());
+        this.solids.add(new Kuzel());
+        //.solids.add(new Torus());
+
         resetModels();
 
         Point3D[] body = {
