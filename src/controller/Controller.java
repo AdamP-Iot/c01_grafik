@@ -76,7 +76,7 @@ public class Controller {
         this.solids.add(new Cube());
         this.solids.add(new Ctyrsten());
         this.solids.add(new Kuzel());
-        //.solids.add(new Torus());
+        this.solids.add(new Torus());
 
         resetModels();
 
