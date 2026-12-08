@@ -59,6 +59,8 @@ public class Controller {
     private Solid selectedSolid = null;
 
     private Solid coons;
+    private Solid ferguson;
+    private Solid bezier;
 
 
     /* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- Constructors -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-= */
@@ -87,6 +89,8 @@ public class Controller {
         Cubic coon = new Cubic(Cubic.COONS, body);
         Point3D point = coon.compute(0.5); //body určí body a "coon" nám vytvoří křivku
         this.coons = Curve.coons();
+        this.ferguson = Curve.ferguson();
+        this.bezier = Curve.bezier();
 
         this.cameraController = new CameraController(canvas, this::render, 0.1, 100.0);
     }
