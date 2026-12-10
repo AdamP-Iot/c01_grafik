@@ -8,6 +8,7 @@ import java.util.List;
 public interface MeshRenderer {
 
     void render(Iterable<? extends Solid> solids, int color);
+
     void render(Iterable<? extends Solid> solids, Color color);
 
     default void render(Solid solid, int color) {

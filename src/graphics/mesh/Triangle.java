@@ -9,7 +9,7 @@ import java.awt.geom.Point2D;
 public final class Triangle extends Solid {
 
     public Triangle() {
-        super(new VertexBuffer(new Point3D(-0.65,-0.55,0), (new Point3D(0.65,-0.55,0)), (new Point3D(0,0.65,0))), new IndexBuffer(0,1,1,2,2,0));
+        super(new VertexBuffer(new Point3D(-0.65, -0.55, 0), (new Point3D(0.65, -0.55, 0)), (new Point3D(0, 0.65, 0))), new IndexBuffer(0, 1, 1, 2, 2, 0));
     }
 
 }

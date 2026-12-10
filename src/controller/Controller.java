@@ -82,10 +82,10 @@ public class Controller {
         resetModels();
 
         Point3D[] body = {
-                new Point3D(0.0,-0.8,0.0),      //Počáteční bod
-                new Point3D(0.0,-0.4,4,0.7), //Řídící bod
-                new Point3D(0.0,0.4,0.7),       //Řídící bod
-                new Point3D(0.0,0.8,0.0),       //Konečný bod
+                new Point3D(0.0, -0.8, 0.0),      //Počáteční bod
+                new Point3D(0.0, -0.4, 4, 0.7), //Řídící bod
+                new Point3D(0.0, 0.4, 0.7),       //Řídící bod
+                new Point3D(0.0, 0.8, 0.0),       //Konečný bod
         };
         Cubic coon = new Cubic(Cubic.COONS, body);
         Point3D point = coon.compute(0.5); //body určí body a "coon" nám vytvoří křivku
@@ -105,7 +105,7 @@ public class Controller {
         registerInputListeners();
         registerResetShortcut();
         render();
-        torusAnimation = new Timer(16, _-> {
+        torusAnimation = new Timer(16, _ -> {
             Solid torus = solids.get(3);
             torus.setModel(new Mat4RotX(Math.toRadians(5)).mul(torus.getModel()));
             render();
@@ -132,7 +132,7 @@ public class Controller {
             updateProjectionLabel();
             render();
         });
-        torusAnimation = new Timer(16, _-> {
+        torusAnimation = new Timer(16, _ -> {
             Solid torus = solids.get(3);
             torus.setModel(new Mat4RotX(Math.toRadians(1)).mul(torus.getModel()));
             render();
@@ -193,8 +193,8 @@ public class Controller {
 
     private void showShapesMenu() {
         toolbar.getShapesPopup().show(
-            toolbar.getShapesButton(), 0,
-            toolbar.getShapesButton().getHeight()
+                toolbar.getShapesButton(), 0,
+                toolbar.getShapesButton().getHeight()
         );
     }
 
@@ -210,7 +210,8 @@ public class Controller {
             }
 
             @Override
-            public void popupMenuWillBecomeVisible(PopupMenuEvent e) {}
+            public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
+            }
 
             @Override
             public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
@@ -256,7 +257,7 @@ public class Controller {
 
     private boolean handleSolidKeyPressed(int keyCode) {
         switch (keyCode) {
-            case KeyEvent.VK_LEFT ->  translateSelected(0, MOVE_STEP, 0);           //posun osy X
+            case KeyEvent.VK_LEFT -> translateSelected(0, MOVE_STEP, 0);           //posun osy X
             case KeyEvent.VK_RIGHT -> translateSelected(0, -MOVE_STEP, 0);          //posun osy X
 
             case KeyEvent.VK_UP -> translateSelected(MOVE_STEP, 0, 0);               //posun osy Y
@@ -274,16 +275,15 @@ public class Controller {
             case KeyEvent.VK_U -> transformSelectedLocal(new Mat4RotZ(ROTATION_STEP));     //otáčení osy Z
             case KeyEvent.VK_O -> transformSelectedLocal(new Mat4RotZ(-ROTATION_STEP));    //otáčení osy Z
 
-            case KeyEvent.VK_PLUS, KeyEvent.VK_ADD, KeyEvent.VK_EQUALS ->
-                    transformSelectedLocal(new Mat4Scale(1.1));
-            case KeyEvent.VK_MINUS, KeyEvent.VK_SUBTRACT ->
-                    transformSelectedLocal(new Mat4Scale(1 / 1.1));
+            case KeyEvent.VK_PLUS, KeyEvent.VK_ADD, KeyEvent.VK_EQUALS -> transformSelectedLocal(new Mat4Scale(1.1));
+            case KeyEvent.VK_MINUS, KeyEvent.VK_SUBTRACT -> transformSelectedLocal(new Mat4Scale(1 / 1.1));
 
             case KeyEvent.VK_X -> {
-                if ((torusAnimation.isRunning())){
+                if ((torusAnimation.isRunning())) {
                     torusAnimation.stop();
+                } else {
+                    torusAnimation.start();
                 }
-                else torusAnimation.start();
             }
 
             default -> {
@@ -294,12 +294,16 @@ public class Controller {
     }
 
     private void translateSelected(double x, double y, double z) {
-        if (selectedSolid == null) return;
+        if (selectedSolid == null) {
+            return;
+        }
         selectedSolid.setModel(selectedSolid.getModel().mul(new Mat4Transl(x, y, z)));
     }
 
     private void transformSelectedLocal(Mat4 transform) {
-        if (selectedSolid == null) return;
+        if (selectedSolid == null) {
+            return;
+        }
         selectedSolid.setModel(transform.mul(selectedSolid.getModel()));
     }
 
@@ -362,7 +366,9 @@ public class Controller {
             double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
             for (int j = 0; j < solid.getVertexBuffer().size(); j++) {
                 Point3D p = solid.getVertexBuffer().get(j).mul(mvp);
-                if (p.getW() <= 0) continue;
+                if (p.getW() <= 0) {
+                    continue;
+                }
                 Point2D s = viewport.toWindow(p);
                 minX = Math.min(minX, s.getX());
                 maxX = Math.max(maxX, s.getX());

@@ -6,7 +6,8 @@ import java.util.Optional;
 
 public final class LineClipper {
 
-    public record ClippedSegment(Point3D start, Point3D end) {}
+    public record ClippedSegment(Point3D start, Point3D end) {
+    }
 
     public static Optional<ClippedSegment> clip(Point3D start, Point3D end) {
         // Start with the full segment; t measures positions from its start (0) to its end (1).
@@ -50,23 +51,23 @@ public final class LineClipper {
 
     private static double[] planeDistances(Point3D point) {
         // Right-handed clip volume: -w <= x,y <= w and 0 <= z <= w.
-        return new double[] {
-            point.getX() + point.getW(),
-            point.getW() - point.getX(),
-            point.getY() + point.getW(),
-            point.getW() - point.getY(),
-            point.getZ(),
-            point.getW() - point.getZ()
+        return new double[]{
+                point.getX() + point.getW(),
+                point.getW() - point.getX(),
+                point.getY() + point.getW(),
+                point.getW() - point.getY(),
+                point.getZ(),
+                point.getW() - point.getZ()
         };
     }
 
     private static Point3D interpolate(Point3D start, Point3D end, double t) {
         // Keep homogeneous coordinates until clipping is complete; do not divide by w here.
         return new Point3D(
-            start.getX() + t * (end.getX() - start.getX()),
-            start.getY() + t * (end.getY() - start.getY()),
-            start.getZ() + t * (end.getZ() - start.getZ()),
-            start.getW() + t * (end.getW() - start.getW())
+                start.getX() + t * (end.getX() - start.getX()),
+                start.getY() + t * (end.getY() - start.getY()),
+                start.getZ() + t * (end.getZ() - start.getZ()),
+                start.getW() + t * (end.getW() - start.getW())
         );
     }
 

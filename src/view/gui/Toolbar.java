@@ -41,8 +41,8 @@ public final class Toolbar extends JPanel {
         setFocusable(true);
         setBackground(BACKGROUND);
         setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(0, 0, 1, 0, DIVIDER),
-            BorderFactory.createEmptyBorder(10, 6, 4, 6)
+                BorderFactory.createMatteBorder(0, 0, 1, 0, DIVIDER),
+                BorderFactory.createEmptyBorder(10, 6, 4, 6)
         ));
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
@@ -96,8 +96,8 @@ public final class Toolbar extends JPanel {
         JPanel contents = new JPanel(new BorderLayout(0, 8));
         contents.setBackground(BACKGROUND);
         contents.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(DIVIDER),
-            BorderFactory.createEmptyBorder(12, 14, 12, 14)
+                BorderFactory.createLineBorder(DIVIDER),
+                BorderFactory.createEmptyBorder(12, 14, 12, 14)
         ));
 
         JLabel title = new JLabel("Zobrazované tvary");

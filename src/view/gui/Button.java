@@ -99,33 +99,33 @@ public final class Button extends JButton {
     private Color getFillColor() {
         if (accent) {
             return getModel().isPressed()
-                ? PRESSED
-                : getModel().isRollover()
-                    ? HOVER
-                    : NORMAL;
+                    ? PRESSED
+                    : getModel().isRollover()
+                      ? HOVER
+                      : NORMAL;
         }
 
         return getModel().isPressed()
-            ? NEUTRAL_PRESSED
-            : getModel().isRollover()
-                ? NEUTRAL_HOVER
-                : NEUTRAL;
+                ? NEUTRAL_PRESSED
+                : getModel().isRollover()
+                  ? NEUTRAL_HOVER
+                  : NEUTRAL;
     }
 
     private Color getOutlineColor() {
         if (accent) {
             return getModel().isPressed()
-                ? PRESSED_OUTLINE
-                : getModel().isRollover()
-                    ? HOVER_OUTLINE
-                    : OUTLINE;
+                    ? PRESSED_OUTLINE
+                    : getModel().isRollover()
+                      ? HOVER_OUTLINE
+                      : OUTLINE;
         }
 
         return getModel().isPressed()
-            ? NEUTRAL_PRESSED_OUTLINE
-            : getModel().isRollover()
-                ? NEUTRAL_HOVER_OUTLINE
-                : NEUTRAL_OUTLINE;
+                ? NEUTRAL_PRESSED_OUTLINE
+                : getModel().isRollover()
+                  ? NEUTRAL_HOVER_OUTLINE
+                  : NEUTRAL_OUTLINE;
     }
 
 }

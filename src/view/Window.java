@@ -4,7 +4,7 @@ import view.gui.Toolbar;
 
 import javax.swing.*;
 import java.awt.*;
- 
+
 /**
  * Represents the main application window that displays the {@link Canvas}.
  * The window initializes the canvas, configures the Swing frame, and provides access to the canvas.

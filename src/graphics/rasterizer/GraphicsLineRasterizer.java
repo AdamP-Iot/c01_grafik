@@ -33,10 +33,10 @@ public final class GraphicsLineRasterizer implements LineRasterizer {
             graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             graphics.setColor(new Color(color, true));
             graphics.drawLine(
-                (int) Math.round(start.getX()),
-                (int) Math.round(start.getY()),
-                (int) Math.round(end.getX()),
-                (int) Math.round(end.getY())
+                    (int) Math.round(start.getX()),
+                    (int) Math.round(start.getY()),
+                    (int) Math.round(end.getX()),
+                    (int) Math.round(end.getY())
             );
         } finally {
             graphics.dispose();
