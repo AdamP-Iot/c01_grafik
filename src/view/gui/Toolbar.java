@@ -22,6 +22,8 @@ public final class Toolbar extends JPanel {
     private static final Color DIVIDER = new Color(0x3A3E43);
     private static final Color BACKGROUND = new Color(0x25282C);
 
+    private final Button keysButton;
+
     private final Button resetButton;
     private final Button shapesButton;
     private final Button cameraButton;
@@ -78,6 +80,9 @@ public final class Toolbar extends JPanel {
         add(actions, BorderLayout.EAST);
 
         shapesPopup = createShapesPopup();
+
+        keysButton = new Button("Ovládání", false);
+        actions.add(keysButton);
     }
 
     /* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
@@ -151,6 +156,10 @@ public final class Toolbar extends JPanel {
 
     public Map<String, CheckBox> getShapeOptions() {
         return Collections.unmodifiableMap(shapeOptions);
+    }
+
+    public Button getKeysButton() {
+        return keysButton;
     }
 
 }

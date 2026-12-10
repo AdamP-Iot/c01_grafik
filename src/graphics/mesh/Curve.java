@@ -37,10 +37,10 @@ public class Curve extends Solid{
         return new Curve(
                 Cubic.COONS,
                 new Point3D[]{
-                        new Point3D(0,-1.1,0), //Počáteční bod
-                        new Point3D(0,-3.7,0.32), //Řídící bod
-                        new Point3D(0,-0.37,-0.28), //Řídící bod
-                        new Point3D(0,1.1,0), //Koncový bod
+                        new Point3D(-4.4, 1.15, -2.1),
+                        new Point3D(0.35, -0.9, 0),
+                        new Point3D(0.9, 0.35, 0),
+                        new Point3D(-1.85, 1.6, 2.1),
                 }
         );
     }
@@ -48,10 +48,10 @@ public class Curve extends Solid{
         return new Curve(
                 Cubic.FERGUSON,
                 new Point3D[]{
-                        new Point3D(0,-1.1,0),
-                        new Point3D(0,1.1,0),
-                        new Point3D(0,1.0,2.5),
-                        new Point3D(0,1.0,-2.5),
+                        new Point3D(-0.35, -0.35, -0.35),
+                        new Point3D(0.35, 0.35, 0.35),
+                        new Point3D(-1.5, 0, 1.5),
+                        new Point3D(0, 1.5, 1.5),
                 }
         );
     }
@@ -59,10 +59,10 @@ public class Curve extends Solid{
         return new Curve(
                 Cubic.BEZIER,
                 new Point3D[]{
-                        new Point3D(0,-1.1,0),
-                        new Point3D(0,-0.4,1.0),
-                        new Point3D(0,0.4,-1.0),
-                        new Point3D(0,1.1,0),
+                        new Point3D(-0.35, -0.35, -0.35),
+                        new Point3D(-0.35, 0.6, -0.9),
+                        new Point3D(-0.35, 0.9, 0.6),
+                        new Point3D(0.35, 0.35, 0.35),
                 }
         );
     }

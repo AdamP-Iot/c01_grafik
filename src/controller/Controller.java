@@ -28,8 +28,7 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.AbstractAction;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 
@@ -107,9 +106,11 @@ public class Controller {
     }
 
     private void resetModels() {
-        solids.get(0).setModel(new Mat4RotZ(Math.toRadians(45.0)).mul(new Mat4Transl(0.0, -0.85, 0.0)));
-        solids.get(1).setModel(new Mat4Scale(0.35).mul(new Mat4Transl(0.0, 0.85, 0.0)));
-        arrow.setModel(new Mat4Identity());
+        solids.get(0).setModel(new Mat4Transl(3, -1.1, -0.3));
+        solids.get(1).setModel(new Mat4Scale(0.35).mul(new Mat4Transl(3, 2.8, -0.3)));
+        solids.get(2).setModel(new Mat4Transl(3, 1.1, -0.3));
+        solids.get(3).setModel(new Mat4Transl(3, -2.8, -0.3));
+        arrow.setModel(new Mat4Transl(3, 0, -0.3));
     }
 
     /* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- Actions -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
@@ -124,6 +125,33 @@ public class Controller {
             updateProjectionLabel();
             render();
         });
+
+        toolbar.getKeysButton().addActionListener(_ -> JOptionPane.showMessageDialog(canvas,
+                "Pohyb kamery myší\n" +
+                        "Klik myši -> výběr tělesa\n" +
+                        "Klik + Tažení myši -> rozhlížení\n" +
+
+                        "\nPohyb kamery keybindama\n" +
+                        "W, A, S, D -> pohyb\n" +
+                        "Q, E – natočení doleva a doprava\n" +
+                        "\n" +
+                        "Shift, Ctrl -> pohyb nahoru a dolů kamery\n" +
+                        "Šipky doleva, doprava, nahoru, dolu -> transformace x a y\n" +
+                        "\n" +
+
+                        "\nPosun a rotace\n" +
+
+                        "PgUp, PgDn -> posun po Z\n" +
+                        "I, K -> rotace kolem X\n" +
+                        "J, L -> rotace kolem Y\n" +
+                        "U, O -> rotace kolem Z\n" +
+                        "\n" +
+
+                        "\nScale a Reset\n" +
+
+                        "+ / − -> zvětšení a zmenšení\n" +
+                        "R -> reset scény",
+                "Ovládání", JOptionPane.INFORMATION_MESSAGE));
 
         for (CheckBox option : toolbar.getShapeOptions().values()) {
             option.addActionListener(_ -> render());
@@ -212,11 +240,11 @@ public class Controller {
 
     private boolean handleSolidKeyPressed(int keyCode) {
         switch (keyCode) {
-            case KeyEvent.VK_LEFT -> translateSelected(-MOVE_STEP, 0, 0);            //posun osy X
-            case KeyEvent.VK_RIGHT -> translateSelected(MOVE_STEP, 0, 0);            //posun osy X
+            case KeyEvent.VK_LEFT ->  translateSelected(0, MOVE_STEP, 0);           //posun osy X
+            case KeyEvent.VK_RIGHT -> translateSelected(0, -MOVE_STEP, 0);          //posun osy X
 
-            case KeyEvent.VK_UP -> translateSelected(0, MOVE_STEP, 0);               //posun osy Y
-            case KeyEvent.VK_DOWN -> translateSelected(0, -MOVE_STEP, 0);            //posun osy Y
+            case KeyEvent.VK_UP -> translateSelected(MOVE_STEP, 0, 0);               //posun osy Y
+            case KeyEvent.VK_DOWN -> translateSelected(-MOVE_STEP, 0, 0);            //posun osy Y
 
             case KeyEvent.VK_PAGE_UP -> translateSelected(0, 0, MOVE_STEP);          //posun osy Z
             case KeyEvent.VK_PAGE_DOWN -> translateSelected(0, 0, -MOVE_STEP);       //posun osy Z
@@ -277,7 +305,6 @@ public class Controller {
         Camera camera = cameraController.getCamera();
         Mat4 projection = cameraController.getProjection();
 
-
         for (Solid solid : visibleSolids()) {   //Každé těleso se vykreslí přes svou modelovací matici.
             Color color = (solid == selectedSolid) ? Color.YELLOW : Color.WHITE;
             meshRenderer.renderTransformed(solid, solid.getModel(), camera, projection, color.getRGB());
@@ -292,9 +319,9 @@ public class Controller {
 
         CheckBox curvesOption = toolbar.getShapeOptions().get("Kubika");    //11 cvičení kubiky done
         if (curvesOption != null && curvesOption.isSelected()) {
-            meshRenderer.renderTransformed(coons, coons.getModel(), camera, projection, Color.RED.getRGB());
-            meshRenderer.renderTransformed(ferguson, ferguson.getModel(), camera, projection, Color.MAGENTA.getRGB());
-            meshRenderer.renderTransformed(bezier, bezier.getModel(), camera, projection, Color.CYAN.getRGB());
+            meshRenderer.renderTransformed(coons, solids.get(0).getModel(), camera, projection, Color.RED.getRGB());
+            meshRenderer.renderTransformed(ferguson, solids.get(0).getModel(), camera, projection, Color.MAGENTA.getRGB());
+            meshRenderer.renderTransformed(bezier, solids.get(0).getModel(), camera, projection, Color.CYAN.getRGB());
         }
 
         canvas.repaint();
