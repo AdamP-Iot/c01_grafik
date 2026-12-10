@@ -57,6 +57,8 @@ public class Controller {
     private Solid ferguson;
     private Solid bezier;
 
+    private Timer torusAnimation;
+
 
     /* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- Constructors -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-= */
 
@@ -103,6 +105,11 @@ public class Controller {
         registerInputListeners();
         registerResetShortcut();
         render();
+        torusAnimation = new Timer(16, _-> {
+            Solid torus = solids.get(3);
+            torus.setModel(new Mat4RotX(Math.toRadians(5)).mul(torus.getModel()));
+            render();
+        });
     }
 
     private void resetModels() {
@@ -120,14 +127,17 @@ public class Controller {
         toolbar.getArrowCheckBox().addActionListener(_ -> render());
         toolbar.getResetButton().addActionListener(_ -> resetScene());
         toolbar.getShapesButton().addActionListener(_ -> showShapesMenu());
-        toolbar.getCameraButton().addActionListener(_ -> {
-            cameraController.toggleProjection();
-            updateProjectionLabel();
+        torusAnimation = new Timer(16, _-> {
+            Solid torus = solids.get(3);
+            torus.setModel(new Mat4RotX(Math.toRadians(1)).mul(torus.getModel()));
             render();
         });
 
         toolbar.getKeysButton().addActionListener(_ -> JOptionPane.showMessageDialog(canvas,
-                "Pohyb kamery myší\n" +
+                "Animace\n" +
+                        "X -> Rotace Torusu\n" +
+
+                        "Pohyb kamery myší\n" +
                         "Klik myši -> výběr tělesa\n" +
                         "Klik + Tažení myši -> rozhlížení\n" +
 
@@ -151,6 +161,7 @@ public class Controller {
 
                         "+ / − -> zvětšení a zmenšení\n" +
                         "R -> reset scény",
+
                 "Ovládání", JOptionPane.INFORMATION_MESSAGE));
 
         for (CheckBox option : toolbar.getShapeOptions().values()) {
@@ -262,6 +273,13 @@ public class Controller {
                     transformSelectedLocal(new Mat4Scale(1.1));
             case KeyEvent.VK_MINUS, KeyEvent.VK_SUBTRACT ->
                     transformSelectedLocal(new Mat4Scale(1 / 1.1));
+
+            case KeyEvent.VK_X -> {
+                if ((torusAnimation.isRunning())){
+                    torusAnimation.stop();
+                }
+                else torusAnimation.start();
+            }
 
             default -> {
                 return false;
