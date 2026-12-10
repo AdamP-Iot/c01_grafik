@@ -127,6 +127,11 @@ public class Controller {
         toolbar.getArrowCheckBox().addActionListener(_ -> render());
         toolbar.getResetButton().addActionListener(_ -> resetScene());
         toolbar.getShapesButton().addActionListener(_ -> showShapesMenu());
+        toolbar.getCameraButton().addActionListener(_ -> {
+            cameraController.toggleProjection();
+            updateProjectionLabel();
+            render();
+        });
         torusAnimation = new Timer(16, _-> {
             Solid torus = solids.get(3);
             torus.setModel(new Mat4RotX(Math.toRadians(1)).mul(torus.getModel()));
@@ -135,7 +140,7 @@ public class Controller {
 
         toolbar.getKeysButton().addActionListener(_ -> JOptionPane.showMessageDialog(canvas,
                 "Animace\n" +
-                        "X -> Rotace Torusu\n" +
+                        "X -> Rotace Torusu\n\n" +
 
                         "Pohyb kamery myší\n" +
                         "Klik myši -> výběr tělesa\n" +
